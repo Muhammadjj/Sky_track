@@ -8,10 +8,12 @@ import 'package:world_weather/core/manager/managers.dart';
 import 'package:world_weather/export/export.dart';
 import 'package:world_weather/firebase_options.dart';
 
+//* Function to check if a variable is not null
 T isNotNull<T>({required T variable}) {
   return variable ?? -1 as T;
 }
 
+//* Function to calculate the average of two values
 num calculateAverage({required dynamic value1, required dynamic value2}) {
   return ((isNotNull<num>(
             variable: value1 as num,
@@ -20,6 +22,7 @@ num calculateAverage({required dynamic value1, required dynamic value2}) {
       2;
 }
 
+//* Function to check if a property in an object is null
 bool isNulls({required String property, dynamic object}) {
   final propertyParts = property.split('.');
   dynamic currentObject = object;
@@ -45,23 +48,18 @@ bool isNulls({required String property, dynamic object}) {
   return false;
 }
 
+//* Background message handler for Firebase Messaging
 Future<void> _backgroundMessageHandler(RemoteMessage message) async {
   log('Background Notification: ${message.notification?.title}');
 }
 
-// void callbackDispatcher() {
-//   Workmanager().executeTask((task, inputData) async {
-//     await WeatherNotifier().startListening();
-//     return Future.value(true);
-//   });
-// }
-
+//* Firebase background handler
 @pragma('vm:entry-point')
 Future<void> _firebaseBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
 
-//! start app call function
+//! Start app initialization function
 dynamic initialization() async {
   WidgetsFlutterBinding.ensureInitialized();
   await WakelockPlus.enable();
@@ -73,8 +71,8 @@ dynamic initialization() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundHandler);
 
   //! Start App Register DI
-  DependenceManager.init();
-  //! setup Secret Key Environment
+  await DependenceManager.init();
+  //! Setup Secret Key Environment
   await dotenv.load(fileName: 'assets/dotenv/.env');
   log('DotENV:  ${dotenv.env}');
 

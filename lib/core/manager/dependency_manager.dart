@@ -1,20 +1,38 @@
+// ignore_for_file: flutter_style_todos
+
 part of 'managers.dart';
 
-class DependenceManager {
-  static final GetIt _getIt = GetIt.instance;
+final getIt = GetIt.instance;
 
-  static void init() {
-    //* Register Weather App Repositories
-    _getIt
-      ..registerLazySingleton<HomeRepository>(HomeRepoImpl.new)
-      ..registerLazySingleton<HoursForecastRepo>(HoursForecastRepoImpl.new)
-      ..registerLazySingleton<DailyForeCastRepository>(
-        DailyForeCastRepoImpl.new,
-      );
-    log('initialized Successfully', name: 'Dependency Manager');
+class DependenceManager {
+  static Future<void> init() async {}
+
+  //! OnBoarding (GetIt) Register All
+  static Future<void> _initOnBoardingRepo() async {
+    final prefs = await SharedPreferences.getInstance();
+    getIt
+      ..registerFactory(
+        () => WeatherBloc(
+          cacheFirstTimer: getIt(),
+          checkIfUserIsFirstTimer: getIt(),
+        ),
+      )
+      //Todo=> Domain
+      ..registerLazySingleton(() => CacheFirstTime(repo: getIt()))
+      ..registerLazySingleton(() => CacheIfUserExistOrNot(repo: getIt()))
+      //Todo=> Data / Repository implement Domain
+      ..registerLazySingleton<OnBoardingRepo>(
+        () => OnBoardingRepoImpl(localDataSource: getIt()),
+      )
+      //Todo=>  Data / DataServices
+      ..registerLazySingleton<OnBoardingLocalDataSource>(
+        () => OnBoardingLocalDataSrcImpl(prefs: getIt()),
+      )
+      ..registerLazySingleton<SharedPreferences>(() => prefs);
   }
 
+//! fetch all GetIt functions.
   static T get<T extends Object>() {
-    return _getIt.get<T>();
+    return getIt.get<T>();
   }
 }

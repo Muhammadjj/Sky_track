@@ -16,8 +16,15 @@ class NavigationHelper {
   // ! All Pages Navigation handle
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoute.onBoarding:
+        return MaterialPageRoute(builder: (_) => const WeatherOnBoarding());
       default:
-        return MaterialPageRoute(builder: (_) => Container());
+        return MaterialPageRoute(
+          builder: (_) => const Placeholder(
+            color: AppColors.rain,
+            strokeWidth: 1,
+          ),
+        );
     }
   }
 

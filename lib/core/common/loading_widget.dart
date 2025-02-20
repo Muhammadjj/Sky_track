@@ -8,7 +8,7 @@ class LoadingWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: <Widget>[
-        Lottie.asset(AppLottie.loadingWeather),
+        Lottie.asset(AppLottie.fetchLocation, height: context.height * 0.2),
         AutoSizeText(
           'Loading...',
           overflow: TextOverflow.ellipsis,

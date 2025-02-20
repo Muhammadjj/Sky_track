@@ -33,6 +33,11 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName  
         multiDexEnabled true 
+
+
+        //! Add Google Maps API key from dotenv
+        manifestPlaceholders["MAPS_API_KEY"] = project.hasProperty('MAPS_API_KEY') ? project.property('MAPS_API_KEY') : ""
+
     }
 
     buildTypes {

@@ -1,6 +1,7 @@
 import Flutter
 import UIKit
 import FirebaseMessaging
+import GoogleMaps
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
@@ -19,9 +20,16 @@ import FirebaseMessaging
       application.registerForRemoteNotifications()
       GeneratedPluginRegistrant.register(with: self)
 
+      //! Load .env file API Key
+    if let apiKey = ProcessInfo.processInfo.environment["GOOGLE_MAPS_API"] {
+        GMSServices.provideAPIKey(apiKey)
+    } else {
+        print("Google Maps API Key is missing!")
+    }
+
       return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
-
+      //!  ****************************************************
   override func userNotificationCenter(
       _ center: UNUserNotificationCenter,
       willPresent notification: UNNotification,

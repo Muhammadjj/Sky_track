@@ -1,0 +1,77 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:world_weather/core/extension/extension.dart';
+import 'package:world_weather/export/export.dart';
+import 'package:world_weather/feature/On_Boarding_Weather/Domain/model/on_boarding_model.dart';
+
+class OnBoardingBody extends StatefulWidget {
+  const OnBoardingBody({
+    required this.pageContent,
+    required this.height,
+    required this.width,
+    super.key,
+  });
+  final PageContent pageContent;
+  final double height;
+  final double width;
+
+  @override
+  State<OnBoardingBody> createState() => _OnBoardingBodyState();
+}
+
+class _OnBoardingBodyState extends State<OnBoardingBody> {
+  double value = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    return <Widget>[
+      Container(
+        height: widget.height * 0.6,
+        width: double.infinity,
+        color: Colors.white,
+        child: SvgPicture.asset(
+          widget.pageContent.image, // * Display the image
+        ),
+      ),
+      SizedBox(
+        height: widget.height * .04.h,
+      ),
+      AutoSizeText(
+        presetFontSizes: [
+          34.sp,
+          30.sp,
+          28.sp,
+        ],
+        widget.pageContent.title, // * Display the title
+        textAlign: TextAlign.start,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 2,
+        style: const TextStyle(
+          fontWeight: FontWeight.w900,
+          fontFamily: 'CfSnowball',
+        ),
+      ),
+      SizedBox(
+        height: widget.height * 0.01,
+      ),
+      AutoSizeText(
+        widget.pageContent.subtitle, // * Display the subtitle
+        textAlign: TextAlign.start,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 2,
+        style: const TextStyle(
+          fontWeight: FontWeight.bold,
+          color: Colors.grey,
+          fontFamily: 'VarelaRound',
+        ),
+      ),
+      SizedBox(
+        height: widget.height * .05,
+      ),
+    ]
+        .addColumn(
+          crossAxisAlignment: CrossAxisAlignment.start,
+        )
+        .paddingHorizontal(48.sp); // * Add padding to the column
+  }
+}
