@@ -4,6 +4,8 @@ class AppImages {
   //! Path
   static const String _weatherImagesPath = 'assets/images/weather';
   static const String _boardImagesPath = 'assets/images/onboarding';
+  static const String _mapTheme = 'assets/map';
+  static const String _imagePath = 'assets/images';
 
   //! sequential Images
   static const String windSvg = '$_weatherImagesPath/wind.svg';
@@ -32,6 +34,10 @@ class AppImages {
   static const String cloud_weather = '$_boardImagesPath/cloudy_weather.svg';
   static const String sunny_weather = '$_boardImagesPath/sunny_weather.svg';
   static const String day_weather = '$_boardImagesPath/day_weather.svg';
+  // ! Images Path
+  static const String marker_icon = '$_imagePath/marker_icon.png';
+  //! Map Theme
+  static const String map_Theme = '$_mapTheme/map_dark_theme.json';
 }
 
 class AppLottie {

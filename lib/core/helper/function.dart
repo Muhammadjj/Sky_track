@@ -2,10 +2,19 @@ import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
+
+import 'package:world_weather/core/Keys/app_keys.dart';
 import 'package:world_weather/core/manager/managers.dart';
 import 'package:world_weather/export/export.dart';
+import 'package:world_weather/feature/Home/Data/Hive_Models/current_weather_data_model.dart';
+import 'package:world_weather/feature/Hourly_forecast/data/Hive_Model/daily_weather_data_model.dart';
+import 'package:world_weather/feature/Hourly_forecast/data/Hive_Model/hourly_weather_data_model.dart';
+import 'package:world_weather/feature/Hourly_forecast/data/Hive_Model/open_meteo_hourly_response_model.dart';
+import 'package:world_weather/feature/daily_forCast/data/Hive_Model/open_meteo_daily_response_hive.dart';
 import 'package:world_weather/firebase_options.dart';
 
 //* Function to check if a variable is not null
@@ -50,10 +59,12 @@ bool isNulls({required String property, dynamic object}) {
 
 //* Background message handler for Firebase Messaging
 Future<void> _backgroundMessageHandler(RemoteMessage message) async {
-  log('Background Notification: ${message.notification?.title}');
+  if (kDebugMode) {
+    log('Background Notification: ${message.notification?.title}');
+  }
 }
 
-//* Firebase background handler
+//* Firebase Messaging background handler
 @pragma('vm:entry-point')
 Future<void> _firebaseBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -62,6 +73,24 @@ Future<void> _firebaseBackgroundHandler(RemoteMessage message) async {
 //! Start app initialization function
 dynamic initialization() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // => Initialize Box
+  await Hive.initFlutter();
+
+  ///****************************************************************** */
+  //! ✅ Register Adapters (Current, Hourly, Daily Weather) Hive adapters
+  Hive
+    ..registerAdapter(WeatherDailyAdapter())
+    ..registerAdapter(OpenMeteoHourlyResponseHiveAdapter())
+    ..registerAdapter(WeatherHourlyAdapter())
+    ..registerAdapter(WeatherDataModelAdapter())
+    ..registerAdapter(WeatherDailyForecastHiveModelAdapter());
+  //! ✅ Hive Created (Current, Hourly, Daily Weather) Open Box
+  await Hive.openBox<WeatherDataModel>(openCurrentWeatherBox);
+  await Hive.openBox<OpenMeteoHourlyResponseHive>(openHourlyWeatherBox);
+  await Hive.openBox<WeatherDailyForecastHiveModel>(openDailyWeatherBox);
+
+  ///****************************************************************** */
+
   await WakelockPlus.enable();
   //! Setup Firebase
   await Firebase.initializeApp(
@@ -73,15 +102,8 @@ dynamic initialization() async {
   //! Start App Register DI
   await DependenceManager.init();
   //! Setup Secret Key Environment
-  await dotenv.load(fileName: 'assets/dotenv/.env');
-  log('DotENV:  ${dotenv.env}');
+  await dotenv.load(fileName: dotEnvPath);
+  if (kDebugMode) log('DotENV:  ${dotenv.env}');
 
   FirebaseMessaging.onBackgroundMessage(_backgroundMessageHandler);
-
-  // await Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
-  // await Workmanager().registerPeriodicTask(
-  //   'weatherUpdate',
-  //   'fetchAndUpdateWeather',
-  //   frequency: const Duration(minutes: 15),
-  // );
 }

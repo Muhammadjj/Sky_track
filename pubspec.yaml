@@ -71,6 +71,15 @@ dependencies:
   smooth_page_indicator: ^1.2.0+3
 # ! Using Locally store (small) data 
   shared_preferences: ^2.5.2
+# ! Using to (Bytes convert Image).
+  image: ^4.5.2
+  connectivity_plus: ^6.1.3
+# ! Using to Locally store data
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+  
+  
   
 
 
@@ -78,7 +87,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   pretty_dio_logger: ^1.4.0
-
+# ! Make a Hive Generate Adapter.
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.15
 
   #! rules and activating additional ones.
   flutter_lints: ^5.0.0
@@ -99,6 +110,7 @@ flutter:
     - assets/images/onboarding/
     - assets/lottie/
     - assets/map/map_dark_theme.json
+    - assets/images/marker_icon.png
     - assets/dotenv/.env
 
 

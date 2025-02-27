@@ -2,6 +2,7 @@
 // ignore_for_file: flutter_style_todos
 
 import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:logger/logger.dart';
@@ -55,7 +56,7 @@ class LocationHelper {
       }
       return true;
     } on Exception catch (e) {
-      log('Error Checking Location permission : $e');
+      if (kDebugMode) log('Error Checking Location permission : $e');
       return false;
     }
   }
@@ -90,7 +91,7 @@ class LocationHelper {
       }
     } on Exception catch (e) {
       logger.e('Error updating location details: $e');
-      log('Error updating location details: $e');
+      if (kDebugMode) log('Error updating location details: $e');
     }
   }
 

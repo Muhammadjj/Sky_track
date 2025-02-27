@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -77,7 +78,9 @@ class _WeatherOnBoardingState extends State<WeatherOnBoarding> {
           final prefs = DependenceManager.get<SharedPreferences>()
             ..setBool(kFirstTimerKey, true); //* Update shared preferences
           if (state is UserCached) {
-            log('Local Store State: ${prefs.get(kFirstTimerKey)}');
+            if (kDebugMode) {
+              log('Local Store State: ${prefs.get(kFirstTimerKey)}');
+            }
             Navigator.pushReplacement(
               context,
               MaterialPageRoute<dynamic>(
