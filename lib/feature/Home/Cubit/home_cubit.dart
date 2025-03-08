@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:equatable/equatable.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
@@ -10,7 +9,6 @@ import 'package:world_weather/core/extension/map_weather_code_extensions.dart';
 import 'package:world_weather/core/helper/date_helper.dart';
 import 'package:world_weather/core/helper/location_helper.dart';
 import 'package:world_weather/core/utils/utils.dart';
-import 'package:world_weather/export/export.dart';
 import 'package:world_weather/feature/Home/Data/Hive_Models/current_weather_data_model.dart';
 import 'package:world_weather/feature/Home/Data/Model/weather_current_model.dart';
 import 'package:world_weather/feature/Home/Data/Model/weather_theme.dart';
@@ -79,13 +77,13 @@ class HomeCubit extends Cubit<HomeState> {
         );
 
         //! ✅ Firebase Realtime Database update
-        final ref =
-            FirebaseDatabase.instance.ref('weather_data/current_weather');
+        // final ref =
+        //     FirebaseDatabase.instance.ref('weather_data/current_weather');
 
-        await ref.set({
-          'temperature_2m': response.temperature,
-          'timestamp': DateTime.now().toIso8601String(),
-        });
+        // await ref.set({
+        //   'temperature_2m': response.temperature,
+        //   'timestamp': DateTime.now().toIso8601String(),
+        // });
 
         //  !Emit Successful State
         emit(
@@ -109,4 +107,4 @@ class HomeCubit extends Cubit<HomeState> {
   }
 }
 
-class DatabaseReference {}
+// class DatabaseReference {}

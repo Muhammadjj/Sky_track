@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -58,17 +57,17 @@ bool isNulls({required String property, dynamic object}) {
 }
 
 //* Background message handler for Firebase Messaging
-Future<void> _backgroundMessageHandler(RemoteMessage message) async {
-  if (kDebugMode) {
-    log('Background Notification: ${message.notification?.title}');
-  }
-}
+// Future<void> _backgroundMessageHandler(RemoteMessage message) async {
+//   if (kDebugMode) {
+//     log('Background Notification: ${message.notification?.title}');
+//   }
+// }
 
 //* Firebase Messaging background handler
-@pragma('vm:entry-point')
-Future<void> _firebaseBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-}
+// @pragma('vm:entry-point')
+// Future<void> _firebaseBackgroundHandler(RemoteMessage message) async {
+//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+// }
 
 //! Start app initialization function
 dynamic initialization() async {
@@ -97,7 +96,7 @@ dynamic initialization() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundHandler);
+  // FirebaseMessaging.onBackgroundMessage(_firebaseBackgroundHandler);
 
   //! Start App Register DI
   await DependenceManager.init();
@@ -105,5 +104,5 @@ dynamic initialization() async {
   await dotenv.load(fileName: dotEnvPath);
   if (kDebugMode) log('DotENV:  ${dotenv.env}');
 
-  FirebaseMessaging.onBackgroundMessage(_backgroundMessageHandler);
+  // FirebaseMessaging.onBackgroundMessage(_backgroundMessageHandler);
 }

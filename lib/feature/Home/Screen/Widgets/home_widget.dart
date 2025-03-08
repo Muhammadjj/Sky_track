@@ -12,18 +12,9 @@ class HomeWidget extends StatefulWidget {
 }
 
 class _HomeWidgetState extends State<HomeWidget> {
-  final notificationService = NotificationService();
-
   @override
   void initState() {
     super.initState();
-    notificationService
-      ..requestNotificationPermission()
-      ..getDeviceToken()
-      ..firebaseInit(context: context)
-      ..setupInteractMessage(context: context);
-
-    FcmService.firebaseInit();
   }
 
   @override

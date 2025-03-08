@@ -55,13 +55,6 @@ flutter {
 
 
 dependencies {
-    implementation 'com.google.firebase:firebase-messaging:23.0.0'
-    implementation 'com.google.android.gms:play-services-base:18.0.1'
-    implementation 'com.google.android.gms:play-services-location:21.0.1'
-
-    // For flutter_local_notifications
-    implementation 'androidx.work:work-runtime:2.7.1'
-
     // Correct desugaring dependency
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
 }

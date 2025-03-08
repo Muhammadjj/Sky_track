@@ -1,19 +1,20 @@
 import 'dart:developer';
 
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:world_weather/app/Bloc/Location_Bloc/location_bloc.dart';
 import 'package:world_weather/app/widgets/location_service_disabled.dart';
 import 'package:world_weather/app/widgets/permission_denied_widget.dart';
 import 'package:world_weather/app/widgets/waiting_permission_widget.dart';
+import 'package:world_weather/core/connectivity_checker/connectivity_checker.dart';
 import 'package:world_weather/core/extension/extension.dart';
 import 'package:world_weather/core/manager/managers.dart';
 import 'package:world_weather/core/navigation/navigation.dart';
 import 'package:world_weather/core/utils/utils.dart';
+import 'package:world_weather/export/export.dart';
 import 'package:world_weather/feature/Home/Cubit/home_cubit.dart';
 import 'package:world_weather/feature/Home/Data/repo/home_repo.dart';
 import 'package:world_weather/feature/Hourly_forecast/cubit/hour_forecast_cubit.dart';
@@ -36,11 +37,11 @@ class WeatherApp extends StatefulWidget {
 class _WeatherAppState extends State<WeatherApp> {
   @override
   void initState() {
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      if (kDebugMode) {
-        log('Foreground Notification: ${message.notification?.title}');
-      }
-    });
+    // FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    //   if (kDebugMode) {
+    //     log('Foreground Notification: ${message.notification?.title}');
+    //   }
+    // });
     super.initState();
   }
 
@@ -48,8 +49,9 @@ class _WeatherAppState extends State<WeatherApp> {
   Widget build(BuildContext context) {
     final prefs = DependenceManager.get<SharedPreferences>();
     if (kDebugMode) log('Starting Apps: ${prefs.getBool(kFirstTimerKey)}');
-    return MultiBlocProvider(
+    return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => ConnectivityService()),
         BlocProvider(
           create: (context) => LocationBloc()..add(GetLocationEvent()),
         ),

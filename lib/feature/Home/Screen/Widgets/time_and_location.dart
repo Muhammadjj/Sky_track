@@ -1,3 +1,5 @@
+// ignore_for_file: document_ignores
+
 part of 'widget.dart';
 
 class TimeAndLocation extends StatelessWidget {
@@ -21,23 +23,35 @@ class TimeAndLocation extends StatelessWidget {
         ),
         IconButton(
           onPressed: () async {
-            // await FirebaseAccessToken.getToken().then((token) {
-            //   log('Server Token: $token');
-            // });
-            // await SendNotificationService.sendNotificationUsingApi(
-            //   token:
-            //       'e3JUbxJGQFOtKc-Mqau-Pp:APA91bGEnaQ4Hn6ut9RsWXX_tube4Xz8SMAc2DZLiAAzfcxqj5NnM1p2EFgBpX8r3XAoQsYLT3TXqwvcCcBM7u-M4cBfJ4_xO2kWb4F2x3_9b_ni-tiQ0do',
-            //   title: LocationModel.instance.city.toString(),
-            //   body: 'Weather is all day stubble',
-            //   data: {
-            //     'click_action': 'FLUTTER_NOTIFICATION_CLICK',
-            //   },
-            // );
-            await NavigationHelper.push(
-              MaterialPageRoute<dynamic>(
-                builder: (context) => const CustomGoogleMap(),
-              ),
+            final connectivityService = Provider.of<ConnectivityService>(
+              context,
+              listen: false,
             );
+            await connectivityService.checkConnectivity();
+            final isInternetWorking =
+                await connectivityService.isInternetWorking();
+            if (isInternetWorking && context.mounted) {
+              await NavigationHelper.push(
+                MaterialPageRoute<dynamic>(
+                  builder: (context) => const CustomGoogleMap(),
+                ),
+              );
+            } else {
+              if (context.mounted) {
+                // ignore: inference_failure_on_function_invocation
+                await showDialog(
+                  context: context,
+                  builder: (context) {
+                    return const CustomAlertDialog(
+                      title: '',
+                      content: '',
+                      buttonText: '',
+                      imagePath: AppImages.noInternetImage,
+                    );
+                  },
+                );
+              }
+            }
           },
           icon: Iconsax.location.toCustomIcon(),
         ),

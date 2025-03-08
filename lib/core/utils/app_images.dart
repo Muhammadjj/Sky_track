@@ -34,8 +34,11 @@ class AppImages {
   static const String cloud_weather = '$_boardImagesPath/cloudy_weather.svg';
   static const String sunny_weather = '$_boardImagesPath/sunny_weather.svg';
   static const String day_weather = '$_boardImagesPath/day_weather.svg';
+
+  //
   // ! Images Path
   static const String marker_icon = '$_imagePath/marker_icon.png';
+  static const String noInternetImage = '$_imagePath/nointernet_image.png';
   //! Map Theme
   static const String map_Theme = '$_mapTheme/map_dark_theme.json';
 }
