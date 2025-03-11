@@ -1,156 +1,98 @@
-# Weather Cycle 🌤️
+# Weather Cycle *🌡️☁️
 
-**Clima** is a user-friendly weather app designed to provide almost accurate and up-to-date weather information in the simplest way possible. With **Weather Cycle**, you can easily check the current temperature for your location, including forecasts for today and the next six days. This allows you to plan your activities accordingly. 
+**Weather Cycle** is a user-friendly weather app designed to provide you with highly accurate and up-to-date weather information in the simplest way possible. With **Weather Cycle**, you can easily check the current temperature in your location for today and the next six days, allowing you to plan your activities accordingly. 
 
-The app also offers detailed **hourly forecasts**, updating every three hours throughout the day. Say goodbye to complicated interfaces and overwhelming data—Weather Cycle focuses on delivering essential weather information, making it the go-to choice for anyone seeking a **straightforward and reliable** weather app.
+The app also offers **detailed hourly forecasts**, providing you with weather updates every three hours throughout the day. Say goodbye to complicated interfaces and overwhelming data—Weather Cycle focuses on delivering essential weather information, making it the go-to choice for anyone seeking a straightforward and reliable weather app.
 
----
-
-## Installation Instructions 💣
+## Installation Instructions 💥
 
 Before you start, you'll need to obtain API keys from the following services:
 
-### **Google Maps API Key**
-1. Visit the **Google Cloud Console**.
-2. Create a **new project** and enable the **Google Maps API**.
+### Google Maps API Key:
+1. Visit the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a new project and enable the Google Maps API.
 3. Generate an API key and restrict its usage as needed.
-4. To integrate Google Maps into your project, follow the necessary **configuration steps**.
+4. To integrate the map with your project, follow the **configuration steps** mentioned in the official documentation.
 
-### **Open-Meteo API**
-1. Visit the **Open-Meteo** website.
-2. No sign-up is required as this API does **not** require an API key.
-3. Check the **documentation** to find the appropriate endpoint for your needs.
+### Open-Meteo API:
+- Go to the [Open-Meteo website](https://open-meteo.com/).
+- No signup required as Open-Meteo API does not require an API key.
+- Choose the desired endpoint from the [API Documentation](https://open-meteo.com/en/docs).
 
-### **News API Key**
-1. Go to the **NewsAPI** website.
-2. Sign up for a **free account** and generate an API key.
+### News API Key:
+1. Visit the [NewsAPI website](https://newsapi.org/).
+2. Sign up for a free account and generate an API key.
 
->  Open-Meteo API offers **better data options**.
+> **Note:** Due to insufficient data availability, OpenWeather API is not used in this project. Instead, **Open-Meteo API** provides a variety of weather data options to choose from.
 
----
+## Techniques Used 🔧
 
-## Dependencies 📦
-The app utilizes the following Flutter dependencies for various functionalities:
+- **Minimum SDK Level:** 21
+- **Compile SDK Version:** 34
+- **Font Used:** Manrope
+- **Architecture:** MVVM
 
+### Libraries & Dependencies:
+- **Dio**: A powerful and easy-to-use HTTP client for Flutter and Dart.
+- **Permission Handler**: Manages permissions on both Android and iOS platforms.
+- **Geolocator**: Provides access to device location services such as GPS and Network.
+- **Dartz**: A functional programming library offering tools for handling immutable data, errors, and functional programming concepts.
+- **Flutter Bloc**: A predictable state management library that implements the BLoC pattern in Flutter applications.
+- **Get It**: A simple Service Locator for managing and accessing objects throughout the app.
+- **Lottie**: Displays animations created with Lottie for enhanced UI experience.
+- **Iconsax**: A collection of high-quality and customizable icons for Flutter projects.
+- **Flutter Local Notifications**: Displays local notifications on Android and iOS devices.
+- **Path Provider**: Retrieves commonly used file system locations like temporary and application-specific directories.
+- **Equatable**: Simplifies value-based equality checks for Dart objects.
+- **Flutter SVG**: Renders SVG files in Flutter applications.
+- **Wakelock Plus**: Keeps the device screen awake to prevent sleep mode.
+- **Google Maps Flutter**: Integrates Google Maps into the app with features like markers and polylines.
+- **Hive Flutter**: A lightweight and fast NoSQL database for Flutter applications.
+
+## Features & Functionalities 📚
+
+### 1. Onboarding Screens 
+- The app features **beautiful and attractive onboarding screens**.
+- There are **three onboarding pages** displayed only when the app is opened for the first time.
+- On subsequent launches, the user is directed **straight to the hourly location-based weather page**.
+- An **animated button** with dynamic color-changing effects enhances user experience.
+
+### 2. Weather Data Retrieval
+- The app uses **Open-Meteo API** to fetch three types of weather data:
+  - **Current Weather**
+  - **Hourly Weather Forecasts**
+  - **Daily Weather Forecasts**
+
+### 3. Secure API Key Management 🔒
+- Uses **.env files** to store API keys securely.
+- Prevents exposure of sensitive API credentials for Google Maps and Open-Meteo API.
+- **Make sure to add the .env file to your .gitignore** to keep your API keys private and secure in your version control system.
+
+### 4. Offline Support via Hive Database 🔧
+Weather Cycle is designed to provide a seamless user experience, even when an internet connection is unavailable.
+Since the app primarily relies on **live data** from APIs, it ensures that users always receive the latest weather updates. 
+However, to enhance reliability, a robust offline support system has been implemented using Hive Database.
+
+**How It Works:**
+Every time the app fetches weather data from the APIs, it **automatically** stores the latest retrieved information in local storage using Hive.
+If the user loses **internet connectivity,** instead of showing an error, the app displays the last seen weather data stored in Hive.
+This ensures that users can still access weather updates based on the last successful API request, providing a smooth and uninterrupted experience.
+The **offline feature** is particularly useful when traveling, in low-network areas, or when switching between networks.
+By implementing this smart caching mechanism, Weather Cycle ensures that users never feel disconnected, offering a reliable and user-friendly experience regardless of network availability. 🚀
+
+## User-Friendly Interface ⭐
+- The app features a **minimalistic and intuitive design**.
+- Ensures **effortless navigation** and quick access to weather information.
+- Enhanced **UX with animated elements and interactive widgets**.
+
+## Dependencies
 ```yaml
-cupertino_icons: ^1.0.8
-
-# Location handling (Permissions, Geocoordinates, Current Position)
-geolocator: ^13.0.2
-geocoding: ^3.0.0
-
-# Google Maps integration
-google_maps_flutter: ^2.10.0
-
-# Lottie Animation Support
-lottie: ^3.3.1
-
-# Responsive UI for different screen sizes
-flutter_screenutil: ^5.9.3
-
-# Logger for better debugging
-logger: ^2.5.0
-
-# Auto resizing text for different screen sizes
-auto_size_text: ^3.0.0
-
-# State management
-flutter_bloc: ^9.0.0
-bloc: ^9.0.0
-provider: ^6.1.2
-
-# Equatable for easy object comparison
-equatable: ^2.0.7
-
-# Functional programming in Dart
-fpdart: ^1.1.1
-
-# Beautiful and modern icons
-iconsax: ^0.0.8
-
-# HTTP requests handling
-dio: ^5.7.0
-
-# Internationalization and localization
-intl: ^0.20.2
-
-# Dependency Injection
-get_it: ^8.0.3
-
-# Using SVG images in Flutter
-flutter_svg: ^2.0.17
-
-# Launch URLs (Web pages, YouTube videos, etc.)
-url_launcher: ^6.3.1
-
-# Environment variables management
-flutter_dotenv: ^5.2.1
-
-# Prevent screen from sleeping
 wakelock_plus: ^1.2.10
-
-# Firebase Setup
-firebase_core: ^3.11.0
-
-# Local notifications handling
-flutter_local_notifications: ^18.0.1
-
-# Application settings management
-app_settings: ^5.2.0
-
-# Smooth onboarding page indicators
-smooth_page_indicator: ^1.2.0+3
-
-# Local storage for small data
-shared_preferences: ^2.5.2
-
-# Convert image to bytes
-image: ^4.5.2
-
-# Internet connectivity check
-connectivity_plus: ^6.1.3
-
-# Local database storage
-hive: ^2.2.3
 hive_flutter: ^1.1.0
 ```
 
----
+## Conclusion
+Weather Cycle is a **modern, efficient, and user-friendly** weather app that ensures you have the latest weather updates at your fingertips. With its offline support, animated UI, and **real-time weather data**, this app provides a seamless experience for users worldwide. 
 
-## Features 🚀
+> **Enjoy a hassle-free and beautiful weather experience with Weather Cycle!**
 
-### **1. Onboarding Screens** 🏁
-- A beautifully designed onboarding experience with **three pages**.
-- The onboarding screens are **only shown the first time** the app is opened.
-- Uses **animated buttons** that change colors dynamically.
-
-### **2. Weather Data Fetching** ☁️
-- Utilizes **Open-Meteo API** to fetch three types of weather data:
-  - **Current Weather**
-  - **Hourly Weather Forecast**
-  - **Daily Weather Forecast**
-
-### **3. Secure API Keys Management** 🔐
-- Uses `.env` files to **secure API keys**.
-- Hides sensitive API credentials for **Google APIs and Open-Meteo** API.
-
-### **4. Offline Data Storage** 🗄️
-- The app primarily relies on **real-time API calls** for weather updates.
-- However, it uses the **Hive Database** to store the **last seen weather data**.
-- This ensures that **even without internet access**, users can still view the **last fetched weather data**.
-
----
-
-## Why Use Weather Cycle? 🌍
-✅ Simple and **user-friendly** interface.
-✅ **Accurate** and **detailed** weather updates.
-✅ **Offline mode** using Hive database storage.
-✅ **Secure** API key management with `.env`.
-✅ **Beautiful animations** and smooth UI transitions.
-
----
-
-## Conclusion 🎯
-Weather Cycle is designed to be an **efficient and reliable** weather app. It brings an intuitive experience to users by focusing on **clarity and simplicity** while providing essential weather details. Whether you're planning your day or just checking the temperature, Weather Cycle ensures that you have access to the most relevant and **real-time weather data**. 🚀
-
-**Happy Coding! 💻🌦️**
