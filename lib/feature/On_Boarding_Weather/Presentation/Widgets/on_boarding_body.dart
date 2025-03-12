@@ -1,8 +1,4 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:world_weather/core/extension/extension.dart';
-import 'package:world_weather/export/export.dart';
-import 'package:world_weather/feature/On_Boarding_Weather/Domain/model/on_boarding_model.dart';
+part of 'widget.dart';
 
 class OnBoardingBody extends StatefulWidget {
   const OnBoardingBody({

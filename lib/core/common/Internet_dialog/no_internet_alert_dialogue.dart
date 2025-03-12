@@ -72,10 +72,8 @@ class CustomAlertDialog extends StatelessWidget {
               child: CustomInkWellButton(
                 onTap: onPressed ??
                     () async {
-                      await NavigationHelper.pushReplacements(
-                        MaterialPageRoute(
-                          builder: (_) => const LandingScreen(),
-                        ),
+                      await NavigationHelper.pushAndRemoveUntil(
+                        const LandingScreen(),
                       );
                     },
                 borderRadius: 13,

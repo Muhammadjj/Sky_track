@@ -14,7 +14,7 @@ import 'package:world_weather/export/export.dart';
 import 'package:world_weather/feature/Landing/Screens/landing.dart';
 import 'package:world_weather/feature/On_Boarding_Weather/Data/dataSource/on_boarding_local_datasource.dart';
 import 'package:world_weather/feature/On_Boarding_Weather/Domain/model/on_boarding_model.dart';
-import 'package:world_weather/feature/On_Boarding_Weather/Presentation/Widgets/on_boarding_body.dart';
+import 'package:world_weather/feature/On_Boarding_Weather/Presentation/Widgets/widget.dart';
 import 'package:world_weather/feature/On_Boarding_Weather/Presentation/bloc/weather_bloc.dart';
 
 class WeatherOnBoarding extends StatefulWidget {
@@ -180,7 +180,7 @@ class _WeatherOnBoardingState extends State<WeatherOnBoarding> {
     );
   }
 
-// * Build Next Button.
+  // * Build Next Button.
   Widget _buildNextButton(double height, double width) {
     return Positioned(
       bottom: height * 0.05,
@@ -189,22 +189,41 @@ class _WeatherOnBoardingState extends State<WeatherOnBoarding> {
       child: InkWell(
         overlayColor: const WidgetStatePropertyAll(Colors.transparent),
         onTap: nextPage, // * Handle button tap to go to the next page
-        child: Container(
-          height: height < 800 ? height * 0.06 : height * 0.07,
-          padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-          margin: EdgeInsets.symmetric(horizontal: width * 0.05),
-          decoration: const BoxDecoration(
-            color: AppColors.kBlueColor,
-            borderRadius: BorderRadius.all(Radius.circular(12)),
-          ),
-          child: Center(
-            child: AutoSizeText(
-              buttonText, // * Display the dynamic button text
-              style: AppTypography.bold24(color: AppColors.kWhite),
-            ),
-          ),
+
+        borderRadius: BorderRadius.circular(30), // Ripple effect ke liye
+        child: WeatherAnimatedButton(
+          buttonText: buttonText,
+          buttonHeight: height,
+          buttonWidth: width,
         ),
       ),
     );
   }
+
+  // Widget _buildNextButton(double height, double width) {
+  //   return Positioned(
+  //     bottom: height * 0.05,
+  //     left: width * 0.05,
+  //     right: width * 0.05,
+  //     child: InkWell(
+  //       overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+  //       onTap: nextPage, // * Handle button tap to go to the next page
+  //       child: Container(
+  //         height: height < 800 ? height * 0.06 : height * 0.07,
+  //         padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+  //         margin: EdgeInsets.symmetric(horizontal: width * 0.05),
+  //         decoration: const BoxDecoration(
+  //           color: AppColors.kBlueColor,
+  //           borderRadius: BorderRadius.all(Radius.circular(12)),
+  //         ),
+  //         child: Center(
+  //           child: AutoSizeText(
+  //             buttonText, // * Display the dynamic button text
+  //             style: AppTypography.bold24(color: AppColors.kWhite),
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 }

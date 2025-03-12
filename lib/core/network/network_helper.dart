@@ -36,7 +36,7 @@ class NetworkHelper {
     required String endPoint,
     Map<String, dynamic>? params,
   }) async {
-    final response = await _dio.get(endPoint, queryParameters: params);
+    final response = await _dio.get<dynamic>(endPoint, queryParameters: params);
     return response;
   }
 }

@@ -12,3 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+#! Ignore keystore directory and key.properties file
+android/app/keystore/
+android/key.properties
