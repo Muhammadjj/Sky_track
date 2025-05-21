@@ -4,6 +4,15 @@
 
 The app also offers **detailed hourly forecasts**, providing you with weather updates every three hours throughout the day. Say goodbye to complicated interfaces and overwhelming data—Weather Cycle focuses on delivering essential weather information, making it the go-to choice for anyone seeking a straightforward and reliable weather app.
 
+
+
+<p align="center">
+  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/iPhone%2015%20Mockup%2C%20Perspective.png" alt="Image 1" width="300" height="400"/>
+  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/iPhone%2015%20Pro%20Max%20Mockup%2C%20Hourly%20Weather.png" alt="Image 2" width="250" height="400"/>
+  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/weather_multiple.png" alt="Image 3" width="250" height="400"/>
+</p>
+
+
 ## Installation Instructions 💥
 
 Before you start, you'll need to obtain API keys from the following services:
