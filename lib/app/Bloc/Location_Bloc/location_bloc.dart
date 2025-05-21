@@ -15,9 +15,6 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     on<EnableLocationServiceEvent>(_enableLocationService);
   }
 
-  // ! call of (Location Helper)
-  static LocationHelper locationHelper = LocationHelper.instance;
-
   Future<void> _getLocation(
     GetLocationEvent event,
     Emitter<LocationState> emit,
@@ -64,4 +61,7 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
       emit(LocationServiceDisabledState());
     }
   }
+
+  // ! call of (Location Helper)
+  static LocationHelper locationHelper = LocationHelper.instance;
 }

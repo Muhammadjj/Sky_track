@@ -20,6 +20,8 @@ class NetworkHelper {
     );
 
     if (!kReleaseMode) {
+      // ! Using PrettyDioLogger to log requests and responses in debug mode
+      // ! This is useful for debugging and development purposes
       dio.interceptors.add(
         PrettyDioLogger(
           requestHeader: true,
@@ -28,6 +30,27 @@ class NetworkHelper {
         ),
       );
     }
+
+    // ! Using InterceptorsWrapper to log requests and responses
+    // ! This is useful for debugging and development purposes
+    final logInterceptor = InterceptorsWrapper(
+      onRequest: (options, handler) {
+        if (kDebugMode) log('Request: ${options.method} ${options.path}');
+        return handler.next(options);
+      },
+      onResponse: (response, handler) {
+        if (kDebugMode) {
+          log('Response: ${response.statusCode} ${response.data}');
+        }
+        return handler.next(response);
+      },
+      onError: (error, handler) {
+        ErrorHandler.handle(error).failure!;
+        return handler.next(error);
+      },
+    );
+    dio.interceptors.add(logInterceptor);
+
     return dio;
   }
 

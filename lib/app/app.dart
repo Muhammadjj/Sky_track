@@ -80,7 +80,7 @@ class _WeatherAppState extends State<WeatherApp> {
         minTextAdapt: true,
         builder: (context, child) {
           return MaterialApp(
-            title: 'Clima',
+            title: 'Weather Cycle',
             theme: AppThemes.light,
             debugShowCheckedModeBanner: false,
             navigatorKey: NavigationHelper.navigatorKey,

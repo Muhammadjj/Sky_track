@@ -97,7 +97,7 @@ class _WeatherOnBoardingState extends State<WeatherOnBoarding> {
                     } else {
                       return const Scaffold(
                         body: Center(
-                          child: AutoSizeText('Dont worry again try 🛒'),
+                          child: AutoSizeText('Dont worry again try 🗺️'),
                         ),
                       );
                     }
