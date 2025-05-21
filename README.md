@@ -7,7 +7,7 @@ The app also offers **detailed hourly forecasts**, providing you with weather up
 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d19fc05d-3190-4336-ae5c-5580050f814d" alt="Image 1" width="250" height="400"/>
+  <img src="https://github.com/user-attachments/assets/d19fc05d-3190-4336-ae5c-5580050f814d" alt="Image 1" width="300" height="400"/>
   <img src="https://github.com/user-attachments/assets/3b724c64-92c7-433f-b802-e0b1f5d7855d" alt="Image 2" width="250" height="400"/>
   <img src="https://github.com/user-attachments/assets/5d2d666c-8a53-4919-a64a-d61a46e1070b" alt="Image 3" width="250" height="400"/>
 </p>
