@@ -44,7 +44,7 @@ class AppTypography {
         fontFamily: 'VarelaRound',
       );
 
-      static TextStyle bold18({Color? color}) => TextStyle(
+  static TextStyle bold18({Color? color}) => TextStyle(
         fontSize: 18.sp,
         fontWeight: _bold,
         color: color,

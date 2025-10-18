@@ -19,8 +19,8 @@ dependencies:
 
   cupertino_icons: ^1.0.8
 # ! Using Location (Permission, geoCoordinates, current Position,).
-  geolocator: ^13.0.2
-  geocoding: ^3.0.0
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
 # ! Using Show Google Map.
   google_maps_flutter: ^2.10.0
 # ! Using Control Lottie Animation.
@@ -52,11 +52,11 @@ dependencies:
 # ! Using  url_launcher to open a web page or a [YouTube video].
   url_launcher: ^6.3.1
 # ! using secret working in this app 
-  flutter_dotenv: ^5.2.1
+  flutter_dotenv: ^6.0.0
 # ! Cross-platform screen wake control plugin.
   wakelock_plus: ^1.2.10
 # ! Using firebase setup 
-  firebase_core: ^3.11.0
+  firebase_core: ^4.1.0
   # firebase_database: ^11.3.2
   # firebase_messaging: ^15.2.2
 # ! Handle Local Notifications
@@ -64,7 +64,7 @@ dependencies:
 # ! Using Directly Google Apis Access
   # googleapis_auth: ^1.6.0
 # ! Handle suing app Settings 
-  app_settings: ^5.2.0
+  app_settings: ^6.1.1
 # ! Onboarding page attractive show indicator
   smooth_page_indicator: ^1.2.0+3
 # ! Using Locally store (small) data 
@@ -76,8 +76,8 @@ dependencies:
 # ! Using to Locally store data
   hive: ^2.2.3
   hive_flutter: ^1.1.0
-  firebase_crashlytics: ^4.3.4
-  firebase_analytics: ^11.4.4
+  firebase_crashlytics: ^5.0.1
+  firebase_analytics: ^12.0.1
   
   
   
@@ -93,8 +93,8 @@ dev_dependencies:
   build_runner: ^2.4.15
 
   #! rules and activating additional ones.
-  flutter_lints: ^5.0.0
-  very_good_analysis: ^7.0.0
+  flutter_lints: ^6.0.0
+  very_good_analysis: ^9.0.0
 
 
 

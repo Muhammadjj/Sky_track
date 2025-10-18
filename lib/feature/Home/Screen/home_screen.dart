@@ -32,7 +32,8 @@ class _HomeScreenState extends State<HomeScreen> {
         } else {
           return const Center(
             child: Text(
-                'Current Weather try again later or check your internet connection'),
+              'Current Weather try again later or check your internet connection',
+            ),
           );
         }
       },

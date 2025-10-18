@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
-import 'package:fpdart/src/either.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:hive/hive.dart';
 import 'package:world_weather/core/Keys/app_keys.dart';
 import 'package:world_weather/core/network/network.dart';
