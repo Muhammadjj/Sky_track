@@ -11,11 +11,12 @@ import 'package:world_weather/core/helper/location_helper.dart';
 import 'package:world_weather/core/manager/managers.dart';
 import 'package:world_weather/core/utils/utils.dart';
 import 'package:world_weather/export/export.dart';
+import 'package:world_weather/feature/Home/Cubit/home_cubit.dart';
 import 'package:world_weather/feature/Home/Data/repo/home_repo.dart';
 import 'package:world_weather/feature/Hourly_forecast/data/model/hours_model.dart';
 import 'package:world_weather/feature/Hourly_forecast/data/model/weather_hourly_model.dart';
 import 'package:world_weather/feature/Hourly_forecast/data/model/weather_news_model.dart';
-import 'package:world_weather/feature/home/cubit/home_cubit.dart';
+// import 'package:world_weather/feature/home/cubit/home_cubit.dart';
 
 part 'custom_app_bar.dart';
 part 'day_and_night_widget.dart';
