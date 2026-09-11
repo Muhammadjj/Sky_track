@@ -1,107 +1,225 @@
-# Weather Cycle *🌡️☁️
+# Weather Cycle
 
-**Weather Cycle** is a user-friendly weather app designed to provide you with highly accurate and up-to-date weather information in the simplest way possible. With **Weather Cycle**, you can easily check the current temperature in your location for today and the next six days, allowing you to plan your activities accordingly. 
-
-The app also offers **detailed hourly forecasts**, providing you with weather updates every three hours throughout the day. Say goodbye to complicated interfaces and overwhelming data—Weather Cycle focuses on delivering essential weather information, making it the go-to choice for anyone seeking a straightforward and reliable weather app.
-
-
+Weather Cycle is a cross-platform Flutter weather application that turns location-based forecast data into a clear, calm and useful daily experience. It combines current conditions, a 24-hour forecast, a daily forecast, weather context, maps and offline fallback in one focused interface.
 
 <p align="center">
-  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/iPhone%2015%20Mockup%2C%20Perspective.png" alt="Image 1" width="300" height="400"/>
-  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/iPhone%2015%20Pro%20Max%20Mockup%2C%20Hourly%20Weather.png" alt="Image 2" width="250" height="400"/>
-  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/weather_multiple.png" alt="Image 3" width="250" height="400"/>
+  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/iPhone%2015%20Mockup%2C%20Perspective.png" alt="Weather Cycle current weather screen" width="300" height="400"/>
+  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/iPhone%2015%20Pro%20Max%2C%20Hourly%20Weather.png" alt="Weather Cycle hourly weather screen" width="250" height="400"/>
+  <img src="https://github.com/Muhammadjj/Sky_track/blob/master/images/weather_multiple.png" alt="Weather Cycle weather overview screens" width="250" height="400"/>
 </p>
 
+## Table of Contents
 
-## Installation Instructions 💥
+- [Product Requirement](#product-requirement)
+- [Project Goals](#project-goals)
+- [Feature Scope](#feature-scope)
+- [Technical Architecture](#technical-architecture)
+- [Data and API Flow](#data-and-api-flow)
+- [Frontend Specification](#frontend-specification)
+- [Security and Access](#security-and-access)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
+- [Quality and Testing](#quality-and-testing)
+- [Project Structure](#project-structure)
+- [Roadmap](#roadmap)
 
-Before you start, you'll need to obtain API keys from the following services:
+## Product Requirement
 
-### Google Maps API Key:
-1. Visit the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create a new project and enable the Google Maps API.
-3. Generate an API key and restrict its usage as needed.
-4. To integrate the map with your project, follow the **configuration steps** mentioned in the official documentation.
+### Product vision
 
-### Open-Meteo API:
-- Go to the [Open-Meteo website](https://open-meteo.com/).
-- No signup required as Open-Meteo API does not require an API key.
-- Choose the desired endpoint from the [API Documentation](https://open-meteo.com/en/docs).
+Provide reliable, location-aware weather information with enough detail to plan the next hour, today and the next several days, without making the user interpret a complicated dashboard.
 
-### News API Key:
-1. Visit the [NewsAPI website](https://newsapi.org/).
-2. Sign up for a free account and generate an API key.
+### Target users
 
-> **Note:** Due to insufficient data availability, OpenWeather API is not used in this project. Instead, **Open-Meteo API** provides a variety of weather data options to choose from.
+- People who need a fast local weather check before leaving home.
+- Travelers who need weather information while connectivity is unstable.
+- Users who prefer a visual, low-friction forecast rather than dense weather tables.
 
-## Techniques Used 🔧
+### Core user journeys
 
-- **Minimum SDK Level:** 21
-- **Compile SDK Version:** 34
-- **Font Used:** Manrope
-- **Architecture:** MVVM
+1. A first-time user opens the app, understands the product through onboarding and continues to the weather experience.
+2. A returning user opens the app and goes directly to the location-based forecast.
+3. A user grants location access and sees current conditions for the detected place.
+4. A user reviews hourly conditions, daily forecast details and weather-related news.
+5. A user loses connectivity and can still view the most recently cached weather response.
+6. A user can understand why location access cannot be completed and open the relevant device settings.
 
-### Libraries & Dependencies:
-- **Dio**: A powerful and easy-to-use HTTP client for Flutter and Dart.
-- **Permission Handler**: Manages permissions on both Android and iOS platforms.
-- **Geolocator**: Provides access to device location services such as GPS and Network.
-- **Dartz**: A functional programming library offering tools for handling immutable data, errors, and functional programming concepts.
-- **Flutter Bloc**: A predictable state management library that implements the BLoC pattern in Flutter applications.
-- **Get It**: A simple Service Locator for managing and accessing objects throughout the app.
-- **Lottie**: Displays animations created with Lottie for enhanced UI experience.
-- **Iconsax**: A collection of high-quality and customizable icons for Flutter projects.
-- **Flutter Local Notifications**: Displays local notifications on Android and iOS devices.
-- **Path Provider**: Retrieves commonly used file system locations like temporary and application-specific directories.
-- **Equatable**: Simplifies value-based equality checks for Dart objects.
-- **Flutter SVG**: Renders SVG files in Flutter applications.
-- **Wakelock Plus**: Keeps the device screen awake to prevent sleep mode.
-- **Google Maps Flutter**: Integrates Google Maps into the app with features like markers and polylines.
-- **Hive Flutter**: A lightweight and fast NoSQL database for Flutter applications.
+### Functional requirements
 
-## Features & Functionalities 📚
+- Show the current temperature, weather condition, location and relevant weather details.
+- Fetch hourly forecast information for the current location.
+- Fetch daily forecast information and show upcoming weather trends.
+- Request location permission and handle denied, permanently denied and disabled-service states.
+- Display a Google Map view associated with the weather location.
+- Cache current, hourly and daily forecast responses locally.
+- Show cached data when a network request fails and cached data is available.
+- Show loading, empty, error, permission and offline states clearly.
+- Present weather-related headlines using NewsAPI when a valid key is configured.
+- Remember onboarding completion so returning users do not repeat the introduction.
 
-### 1. Onboarding Screens 
-- The app features **beautiful and attractive onboarding screens**.
-- There are **three onboarding pages** displayed only when the app is opened for the first time.
-- On subsequent launches, the user is directed **straight to the hourly location-based weather page**.
-- An **animated button** with dynamic color-changing effects enhances user experience.
+### Non-functional requirements
 
-### 2. Weather Data Retrieval
-- The app uses **Open-Meteo API** to fetch three types of weather data:
-  - **Current Weather**
-  - **Hourly Weather Forecasts**
-  - **Daily Weather Forecasts**
+- Support Android, iOS and other Flutter targets where platform configuration is available.
+- Keep the primary weather experience readable at different screen sizes.
+- Avoid exposing credentials in source control or user-facing logs.
+- Keep network failures recoverable and communicate them in a user-friendly way.
+- Record fatal framework and asynchronous errors through Firebase Crashlytics.
 
-### 3. Secure API Key Management 🔒
-- Uses **.env files** to store API keys securely.
-- Prevents exposure of sensitive API credentials for Google Maps and Open-Meteo API.
-- **Make sure to add the .env file to your .gitignore** to keep your API keys private and secure in your version control system.
+## Project Goals
 
-### 4. Offline Support via Hive Database 🔧
-Weather Cycle is designed to provide a seamless user experience, even when an internet connection is unavailable.
-Since the app primarily relies on **live data** from APIs, it ensures that users always receive the latest weather updates. 
-However, to enhance reliability, a robust offline support system has been implemented using Hive Database.
+- Make weather information understandable within a few seconds.
+- Prioritize location-aware, real-time data while preserving the last successful result offline.
+- Create a maintainable feature-based Flutter codebase.
+- Keep onboarding, navigation, animation and error states consistent across the app.
+- Give users practical context, including sunrise, sunset, humidity, wind, UV and precipitation information where available.
 
-**How It Works:**
-Every time the app fetches weather data from the APIs, it **automatically** stores the latest retrieved information in local storage using Hive.
-If the user loses **internet connectivity,** instead of showing an error, the app displays the last seen weather data stored in Hive.
-This ensures that users can still access weather updates based on the last successful API request, providing a smooth and uninterrupted experience.
-The **offline feature** is particularly useful when traveling, in low-network areas, or when switching between networks.
-By implementing this smart caching mechanism, Weather Cycle ensures that users never feel disconnected, offering a reliable and user-friendly experience regardless of network availability. 🚀
+## Feature Scope
 
-## User-Friendly Interface ⭐
-- The app features a **minimalistic and intuitive design**.
-- Ensures **effortless navigation** and quick access to weather information.
-- Enhanced **UX with animated elements and interactive widgets**.
+### Implemented
 
-## Dependencies
-```yaml
-wakelock_plus: ^1.2.10
-hive_flutter: ^1.1.0
+- First-launch weather onboarding with persistent completion state.
+- Current weather screen.
+- Hourly forecast screen with temperature, humidity, weather code and day/night context.
+- Daily forecast screen with high/low temperatures and extended weather details.
+- Location detection using device latitude and longitude.
+- Permission and location-service recovery states.
+- Google Maps Flutter integration and custom map styling asset.
+- Open-Meteo forecast integration.
+- NewsAPI top-headlines integration filtered around weather.
+- Hive persistence for current, hourly and daily weather responses.
+- Connectivity-aware fallback handling.
+- Lottie loading, location and weather state animations.
+- Responsive layout support with `flutter_screenutil` and adaptable text.
+- Firebase initialization, Analytics dependency and Crashlytics error reporting setup.
+- Screen wake lock while using the application.
+
+### Planned or platform-dependent
+
+- Push notification and local notification delivery are scaffolded but currently disabled in the source configuration.
+- Firebase Cloud Messaging background handling is prepared but not enabled.
+- User accounts, saved cities and weather alerts are outside the current product scope.
+
+## Technical Architecture
+
+The project follows a feature-first MVVM-inspired architecture. Flutter BLoC/Cubit handles presentation state, repositories coordinate data access, and shared core services provide networking, dependency injection, navigation, location, caching and error handling.
+
+```text
+Flutter UI
+  |
+  +-- Screens and reusable widgets
+  |
+  +-- Bloc / Cubit presentation state
+  |
+  +-- Repository contracts
+       |
+       +-- Remote data: Dio -> Open-Meteo / NewsAPI
+       +-- Local data: Hive -> cached weather responses
+       +-- Device services: Geolocator / Google Maps
 ```
 
-## Conclusion
-Weather Cycle is a **modern, efficient, and user-friendly** weather app that ensures you have the latest weather updates at your fingertips. With its offline support, animated UI, and **real-time weather data**, this app provides a seamless experience for users worldwide. 
+### Main architectural responsibilities
 
-> **Enjoy a hassle-free and beautiful weather experience with Weather Cycle!**
+- **Presentation:** screens, widgets, BLoCs and Cubits render state and user actions.
+- **Domain boundary:** repository interfaces keep feature code independent from concrete data sources.
+- **Data:** models translate API payloads; repository implementations fetch and cache data.
+- **Core:** networking, endpoint definitions, dependency injection, navigation, permissions, connectivity and shared UI utilities.
+- **Initialization:** Hive adapters/boxes, Firebase, Crashlytics, dotenv, wake lock and service registration are initialized before `runApp`.
+
+### State management
+
+- `WeatherBloc` controls onboarding weather state.
+- `NavigationBloc` controls landing navigation state.
+- `LocationBloc` handles permission, service and location events.
+- `HomeCubit` manages current weather.
+- `HourlyForecastCubit` manages hourly forecast and weather news.
+- `DailyForCastCubit` manages daily forecast.
+
+## Data and API Flow
+
+### Open-Meteo
+
+- Base URL: `https://api.open-meteo.com/v1`
+- Endpoint: `/forecast`
+- Inputs: latitude, longitude and automatically detected timezone.
+- Hourly data: temperature, relative humidity, weather code and day/night flag.
+- Daily data: maximum/minimum temperature, apparent temperature, sunrise, sunset, daylight, sunshine, UV index, rain and maximum wind speed.
+
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+Run static analysis and tests:
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Configuration
+
+1. Create `assets/dotenv/.env` and add `NEWS_API_KEY`.
+2. Add the Google Maps key using the platform-specific setup required by `google_maps_flutter`.
+3. Keep all local configuration and signing files out of Git.
+4. Confirm the Firebase project configuration matches the target application identifiers.
+5. Run the app on a device or emulator with location services available.
+
+## Quality and Testing
+
+The project includes Flutter test tooling and uses `flutter_lints` and `very_good_analysis` for static quality checks. Before a release, verify:
+
+- First launch and returning-user onboarding behavior.
+- Location permission granted, denied and permanently denied states.
+- Location services disabled and re-enabled states.
+- Successful current, hourly and daily API responses.
+- API failure with cached Hive data available.
+- API failure with no cached data available.
+- Offline/online connectivity transitions.
+- NewsAPI missing-key and error behavior.
+- Google Maps key and platform configuration.
+- Android and iOS responsive layouts.
+- Crashlytics reporting without sensitive values.
+
+## Project Structure
+
+```text
+lib/
+  app/                         App shell, providers and permission widgets
+  core/                        Networking, DI, navigation, helpers and shared UI
+  feature/
+    Home/                      Current weather feature
+    Hourly_forecast/           Hourly forecast and news feature
+    daily_forCast/             Daily forecast feature
+    Landing/                   Navigation and bottom-level screen composition
+    On_Boarding_Weather/       First-launch onboarding feature
+  firebase_options.dart        Firebase platform configuration
+  main.dart                    Application entry point
+assets/
+  dotenv/                      Local environment file location
+  images/                      Weather and onboarding assets
+  lottie/                      Loading and state animations
+  map/                         Google Map styling
+android/ ios/ web/ linux/ macos/ Platform projects and configuration
+test/                          Flutter tests
+```
+
+## Roadmap
+
+- Add automated unit, repository and widget coverage for the core weather journeys.
+- Add saved locations and city search.
+- Enable opt-in weather alerts through a secure backend or Firebase Cloud Messaging.
+- Add accessibility review, localization and user-facing privacy controls.
+- Add CI checks for formatting, analysis, tests and secret scanning.
+
+## Credits and References
+
+- [Flutter](https://flutter.dev/)
+- [Open-Meteo](https://open-meteo.com/)
+- [Open-Meteo API documentation](https://open-meteo.com/en/docs)
+- [NewsAPI](https://newsapi.org/)
+- [Google Cloud Console](https://console.cloud.google.com/)
+- [Google Maps Flutter](https://pub.dev/packages/google_maps_flutter)
+
+## License
+
+No license has been declared for this repository yet. Add a license file before publishing or accepting reuse terms. Until then, all rights are reserved by the repository owner.
 
